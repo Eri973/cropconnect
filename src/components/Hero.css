@@ -1,0 +1,59 @@
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    /* Cover full viewport */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    /* Remove rounding and margins for full coverage */
+    margin-bottom: 0;
+    border-radius: 0;
+    /* Position absolute to go behind navbar if needed, but flex column in Layout handles it better if we want strict control. 
+       Actually, to cover "everywhere" usually implies behind Navbar. 
+       We will handle that in Layout CSS or negative margins.
+    */
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.hero-btn {
+    font-size: 1rem;
+    padding: 0.75rem 2rem;
+}
+
+.hero-btn-secondary {
+    color: white;
+    border: 2px solid white;
+}
+
+.hero-btn-secondary:hover {
+    background: white;
+    color: var(--color-primary);
+}

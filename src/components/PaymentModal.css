@@ -1,0 +1,373 @@
+/* ===== PAYSTACK INSPIRED PAYMENT MODAL ===== */
+.paystack-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    animation: paystackFadeIn 0.3s ease-out;
+}
+
+.paystack-modal {
+    background: white;
+    width: 600px;
+    height: 480px;
+    display: flex;
+    border-radius: 4px;
+    /* Paystack uses sharp corners */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: paystackZoomIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar */
+.paystack-sidebar {
+    width: 200px;
+    background: #f8f9fa;
+    border-right: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+}
+
+.merchant-info {
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.merchant-logo {
+    width: 32px;
+    height: 32px;
+    background: #011b33;
+    color: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.merchant-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.merchant-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #495057;
+}
+
+.merchant-amount {
+    font-size: 0.9rem;
+    color: #011b33;
+    font-weight: 800;
+}
+
+.payment-methods {
+    list-style: none;
+    padding: 10px 0;
+    flex-grow: 1;
+}
+
+.payment-methods li {
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    color: #495057;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.payment-methods li:hover {
+    background: #f1f3f5;
+}
+
+.payment-methods li.active {
+    background: white;
+    color: #3bb3e3;
+    font-weight: 700;
+    box-shadow: -4px 0 0 #3bb3e3 inset;
+}
+
+.sidebar-footer {
+    padding: 20px;
+}
+
+.cancel-pay {
+    background: none;
+    border: none;
+    font-size: 0.8rem;
+    color: #adb5bd;
+    cursor: pointer;
+    padding: 0;
+}
+
+.cancel-pay:hover {
+    color: #fa5252;
+}
+
+/* Main Area */
+.paystack-main {
+    flex-grow: 1;
+    display: flex;
+    padding: 40px;
+    position: relative;
+}
+
+.payment-view {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.view-header {
+    margin-bottom: 30px;
+}
+
+.view-header h3 {
+    font-size: 1rem;
+    color: #011b33;
+    margin: 0 0 4px 0;
+}
+
+.view-header p {
+    font-size: 0.8rem;
+    color: #adb5bd;
+    margin: 0;
+}
+
+.paystack-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #adb5bd;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #212529;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3bb3e3;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.card-type-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 14px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.paystack-btn {
+    margin-top: 10px;
+    padding: 14px;
+    background: #3bb3e3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.paystack-btn:hover {
+    background: #2ea0cd;
+}
+
+.paystack-btn:active {
+    transform: scale(0.98);
+}
+
+.secured-by {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: #adb5bd;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.secured-by strong {
+    color: #011b33;
+}
+
+/* Status Views */
+.status-view {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.status-view p {
+    font-weight: 700;
+    color: #011b33;
+    margin: 20px 0 4px 0;
+}
+
+.sub-text {
+    font-size: 0.8rem;
+    color: #adb5bd;
+}
+
+.paystack-loader {
+    width: 60px;
+    height: 60px;
+    border: 3px solid #f1f3f5;
+    border-top: 3px solid #3bb3e3;
+    border-radius: 50%;
+    animation: paystackSpin 1s linear infinite;
+}
+
+.otp-input {
+    text-align: center;
+    font-size: 1.5rem !important;
+    letter-spacing: 10px;
+    font-weight: 800;
+}
+
+.resend-text {
+    font-size: 0.8rem;
+    color: #495057;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.resend-text .link {
+    color: #3bb3e3;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.success-icon {
+    width: 60px;
+    height: 60px;
+    background: #51cf66;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.status-view.success h3 {
+    color: #2b8a3e;
+    margin-bottom: 10px;
+}
+
+/* Animations */
+@keyframes paystackFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes paystackZoomIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes paystackSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .paystack-modal {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        flex-direction: column;
+    }
+
+    .paystack-sidebar {
+        width: 100%;
+        height: auto;
+    }
+
+    .payment-methods {
+        display: flex;
+        overflow-x: auto;
+        padding: 0;
+    }
+
+    .payment-methods li {
+        white-space: nowrap;
+        box-shadow: none !important;
+        border-bottom: 2px solid transparent;
+    }
+
+    .payment-methods li.active {
+        border-bottom: 2px solid #3bb3e3;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+}
